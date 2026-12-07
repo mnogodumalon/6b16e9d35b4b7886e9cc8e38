@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Ein Bestellsystem für euren Hofladen: Kunden bestellen über eine öffentliche Seite auf eurer Webseite. Sie sehen alle Artikel mit Foto und Preis, geben Mengen ein, sehen sofort die Summe, wählen Freitag oder Samstag als Abholtag und tragen Name, Telefon und optional eine Bemerkung ein. Mehr als vorrätig lässt sich nicht bestellen, ausverkaufte Artikel bleiben sichtbar und sind als ausverkauft markiert. Intern pflegt ihr die Artikel mit der Menge dieser Woche, seht am Donnerstagabend die Packliste je Abholtag und setzt Bestellungen auf gepackt und abgeholt. Bezahlt wird bar bei Abholung.",
+    "outside_users": [
+      {
+        "who": "Kunden",
+        "does": "bestellen Artikel mit Menge, wählen Abholtag Freitag oder Samstag und geben Name und Telefon an"
+      }
+    ],
+    "roles": [
+      "Hofladen-Betreiber"
+    ],
+    "main_tasks": [
+      "Artikel und Wochenmengen pflegen",
+      "Packliste je Abholtag ansehen",
+      "Bestellung auf gepackt und abgeholt setzen"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Hofladen-Betreiber",
+        "role": "administrator",
+        "apps": [
+          "artikel",
+          "bestellungen",
+          "bestellpositionen"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "bestellung-packen",
+      "label": {
+        "de": "Bestellung als gepackt markieren",
+        "en": "Mark order as packed"
+      },
+      "description": "Der Betreiber wählt eine neue Bestellung aus der Packliste und setzt sie auf „gepackt“, wenn sie zur Abholung bereitliegt.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "bestellungen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:gepackt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `bestellung-packen` — Bestellung als gepackt markieren\nDer Betreiber wählt eine neue Bestellung aus der Packliste und setzt sie auf „gepackt“, wenn sie zur Abholung bereitliegt.\n\n## Your hook — import it, never rebuild what it owns\n`import { useBestellungPackenFlow } from '@/lib/journey/flows/BestellungPacken';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `bestellungen`: `{...flow.picks.bestellungen.select} {...flow.pick('bestellungen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offene Bestellungen (Status neu) nach Abholtag ansehen und eine auswählen\n2. Positionen mit Artikel und Menge prüfen und die Ware packen\n3. Bestellung auf „gepackt“ setzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `bestellungen`:\n    - `status`: fixed value `gepackt` — set it in the plan step's values, never ask\n\n## Reads\n- `bestellungen` columns kunde_nachname, kunde_vorname, telefon, abholtag, bemerkung, gesamtsumme, status\n- `bestellpositionen` columns bestellung, artikel, menge, zeilensumme\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Packen zurücknehmen“ sets status=neu\n- shows: `bestellungen.status`, `bestellungen.abholtag`\n- next flows to offer: `bestellung-abgeholt`\n\n## Never write these — another flow or a tool owns them\n- `bestellpositionen.einzelpreis` (owner: tool `position-berechnen`)\n- `bestellpositionen.zeilensumme` (owner: tool `position-berechnen`)\n- `artikel.verfuegbare_menge` (owner: tool `bestand-abziehen`)\n- `bestellungen.gesamtsumme` (owner: tool `gesamtsumme-berechnen`)\n"
+    },
+    {
+      "slug": "bestellung-abgeholt",
+      "label": {
+        "de": "Bestellung als abgeholt markieren",
+        "en": "Mark order as picked up"
+      },
+      "description": "Bei der Abholung setzt der Betreiber die gepackte Bestellung auf „abgeholt“. Bezahlt wird bar vor Ort.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "bestellungen",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "status": "fixed:abgeholt"
+          },
+          "multiple": false,
+          "needs": {},
+          "defaults": []
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `bestellung-abgeholt` — Bestellung als abgeholt markieren\nBei der Abholung setzt der Betreiber die gepackte Bestellung auf „abgeholt“. Bezahlt wird bar vor Ort.\n\n## Your hook — import it, never rebuild what it owns\n`import { useBestellungAbgeholtFlow } from '@/lib/journey/flows/BestellungAbgeholt';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `bestellungen`: `{...flow.picks.bestellungen.select} {...flow.pick('bestellungen')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Gepackte Bestellung des Kunden auswählen\n2. Gesamtsumme zur Barzahlung ansehen\n3. Bestellung auf „abgeholt“ setzen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `bestellungen`:\n    - `status`: fixed value `abgeholt` — set it in the plan step's values, never ask\n\n## Reads\n- `bestellungen` columns kunde_nachname, kunde_vorname, telefon, abholtag, gesamtsumme, status\n\n## Success page\n- the success page offers the way back — `undo={flow.undo}` on <SuccessStep>: „Abholung zurücknehmen“ sets status=gepackt\n- shows: `bestellungen.status`, `bestellungen.gesamtsumme`\n\n## Never write these — another flow or a tool owns them\n- `bestellpositionen.einzelpreis` (owner: tool `position-berechnen`)\n- `bestellpositionen.zeilensumme` (owner: tool `position-berechnen`)\n- `artikel.verfuegbare_menge` (owner: tool `bestand-abziehen`)\n- `bestellungen.gesamtsumme` (owner: tool `gesamtsumme-berechnen`)\n"
+    }
+  ],
+  "public_pages": [
+    {
+      "slug": "hofladen-bestellen",
+      "purpose": "Kunden sehen alle Artikel mit Foto, Preis und Einheit. Ausverkaufte Artikel (verfügbare Menge 0) bleiben sichtbar und sind als ausverkauft erkennbar. Der Kunde wählt Artikel und gibt je Artikel eine Menge ein, ein Artikel kann mehrfach als eigene Position hinzukommen. Er sieht sofort die voraussichtliche Summe je Position, wählt den Abholtag (Freitag oder Samstag), gibt Vorname, Nachname, Telefon und optional eine Bemerkung an. Alles kommt als eine Bestellung mit allen Positionen an. Bestellt werden darf nicht mehr als verfügbar ist, das prüft ein Werkzeug bei der Position.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "artikel",
+          "columns": [
+            "artikel_name",
+            "kategorie",
+            "einheit",
+            "preis",
+            "foto",
+            "verfuegbare_menge",
+            "beschreibung"
+          ],
+          "filter": null,
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "bestellungen",
+          "fields": {
+            "kunde_vorname": "user",
+            "kunde_nachname": "user",
+            "telefon": "user",
+            "abholtag": "user",
+            "bemerkung": "user"
+          },
+          "fixed": {
+            "status": "neu"
+          },
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "bestellpositionen",
+          "fields": {
+            "bestellung": "picked",
+            "artikel": "picked",
+            "menge": "user"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": [
+            {
+              "field": "zeilensumme",
+              "formula": "field(menge) * applookup(artikel, preis)",
+              "unheld": ""
+            }
+          ],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": null,
+      "entry": {
+        "entity": "bestellungen",
+        "fields": [
+          {
+            "key": "kunde_vorname",
+            "required": true
+          },
+          {
+            "key": "kunde_nachname",
+            "required": true
+          },
+          {
+            "key": "telefon",
+            "required": true
+          },
+          {
+            "key": "abholtag",
+            "required": true
+          },
+          {
+            "key": "bemerkung",
+            "required": false
+          }
+        ],
+        "linkRef": null,
+        "shownRef": null,
+        "subject": null,
+        "keyField": null,
+        "deviceFields": [],
+        "entries": null,
+        "reads": {
+          "artikel": [
+            "artikel_name"
+          ]
+        },
+        "unheld": [],
+        "systemFields": [],
+        "multiRef": null,
+        "parent": null,
+        "children": {
+          "entity": "bestellpositionen",
+          "fields": [
+            {
+              "key": "artikel",
+              "required": true,
+              "pick": {
+                "entity": "artikel",
+                "title": "artikel_name"
+              }
+            },
+            {
+              "key": "menge",
+              "required": true
+            }
+          ],
+          "systemFields": [],
+          "deviceFields": [],
+          "keyField": null,
+          "ref": "bestellung"
+        },
+        "previews": [],
+        "overview": null,
+        "customBlocks": [
+          {
+            "id": "abholtag_wahl",
+            "kind": "input",
+            "binds": "bestellungen.abholtag",
+            "fields": [],
+            "uses": [],
+            "place": "after"
+          }
+        ],
+        "choices": []
+      },
+      "brief": "# Public page `hofladen-bestellen`\nKunden sehen alle Artikel mit Foto, Preis und Einheit. Ausverkaufte Artikel (verfügbare Menge 0) bleiben sichtbar und sind als ausverkauft erkennbar. Der Kunde wählt Artikel und gibt je Artikel eine Menge ein, ein Artikel kann mehrfach als eigene Position hinzukommen. Er sieht sofort die voraussichtliche Summe je Position, wählt den Abholtag (Freitag oder Samstag), gibt Vorname, Nachname, Telefon und optional eine Bemerkung an. Alles kommt als eine Bestellung mit allen Positionen an. Bestellt werden darf nicht mehr als verfügbar ist, das prüft ein Werkzeug bei der Position.\n\n## Lists (declare exactly these in the surface)\n- `artikel`: columns `artikel_name`, `kategorie`, `einheit`, `preis`, `foto`, `verfuegbare_menge`, `beschreibung`\n\n## Creates (declare exactly these in the surface)\n- `bestellungen`: visitor fields `kunde_vorname`, `kunde_nachname`, `telefon`, `abholtag`, `bemerkung`; preset_fields {\"status\": \"neu\"}\n- `bestellpositionen`: visitor fields `bestellung`, `artikel`, `menge`\n\n## Availability — mechanical, write nothing for it\nA picker (`useRecordSearch`) never offers a record another record already takes (a booked slot) — the layer leaves it out. To SHOW booked periods, call `useOccupancy(port, '<entity>')` and hand `blocked` to AvailabilityRangePicker; the integration gives the page exactly that read (dates or the reference, never who booked). Never declare a list of bookings with names or contacts to work availability out yourself.\n\nPublish: never from here — every page starts as a draft; the owner publishes it under Verwaltung → Öffentliche Seiten after the build (the plan wishes it published)\n"
+    }
+  ],
+  "tools": [
+    {
+      "id": "position-berechnen",
+      "purpose": "Setzt bei jeder neuen Bestellposition den Einzelpreis aus dem gewählten Artikel und rechnet die Zeilensumme aus Menge mal Einzelpreis."
+    },
+    {
+      "id": "bestand-abziehen",
+      "purpose": "Zieht bei jeder neuen Bestellposition die bestellte Menge von der verfügbaren Menge des Artikels ab. Die Prüfung, dass nicht mehr bestellt wird als da ist, läuft vor dem Schreiben."
+    },
+    {
+      "id": "gesamtsumme-berechnen",
+      "purpose": "Berechnet bei jeder neuen Bestellposition die Gesamtsumme der zugehörigen Bestellung neu als Summe aller Positionen, jeweils Menge mal Preis des Artikels."
+    },
+    {
+      "id": "packliste-mailen",
+      "purpose": "Schickt dem Betreiber eine Zusammenfassung aller neuen Bestellungen, nach Abholtag gruppiert, mit Positionen und Mengen, als Packliste. Eine Mail pro Lauf."
+    }
+  ],
+  "covered_by_platform": [
+    {
+      "wish": "Artikel pflegen mit Name, Einheit, Preis, Foto, Kategorie und Menge",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Liste der Bestellungen und Artikel durchsuchen und sortieren",
+      "feature": "list_page"
+    }
+  ],
+  "ownership": {
+    "bestellungen": {
+      "status": "intent:bestellung-abgeholt",
+      "gesamtsumme": "tool:gesamtsumme-berechnen"
+    },
+    "bestellpositionen": {
+      "einzelpreis": "tool:position-berechnen",
+      "zeilensumme": "tool:position-berechnen"
+    },
+    "artikel": {
+      "verfuegbare_menge": "tool:bestand-abziehen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Packliste je Abholtag: Bestellungen mit Status neu, nach Abholtag gruppiert, mit ihren Positionen",
+      "Offene Bestellungen für den nächsten Freitag und Samstag",
+      "Artikel mit verfügbarer Menge 0 als ausverkauft erkennbar"
+    ],
+    "hints": [
+      "Bestellungen schnell auf gepackt und abgeholt setzen",
+      "Bezahlung erfolgt bar bei Abholung, kein Zahlungsstatus nötig"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

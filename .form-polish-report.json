@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "Artikel": {
+      "placeholders_set": 5,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Artikel ist reiner Stammdatensatz ohne Datumspaar oder Mengen-Preis-Kette über applookup, daher keine Formeln."
+    },
+    "Bestellungen": {
+      "placeholders_set": 5,
+      "defaults_keys": [
+        "status"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formel, da die Gesamtsumme keine numerischen Felder oder Lookups zur Berechnung hat und der Abholtag kein einzelnes Startdatum mit Paar ist."
+    },
+    "Bestellpositionen": {
+      "placeholders_set": 5,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Einzelpreis kommt per applookup aus dem Artikelpreis und die Zeilensumme ist Menge mal Artikelpreis; menge erhält keinen Default, da es in der Berechnung steht."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "ArtikelDialog.tsx": {
+    "artikel_name": "z. B. Bio-Landeier",
+    "kategorie": "z. B. Eier, Honig, Gemüse",
+    "preis": "z. B. 3,50",
+    "verfuegbare_menge": "z. B. 40",
+    "beschreibung": "Was macht den Artikel besonders?"
+  },
+  "BestellungenDialog.tsx": {
+    "kunde_vorname": "z. B. Anna",
+    "kunde_nachname": "z. B. Müller",
+    "abholtag": "Wann wird abgeholt?",
+    "bemerkung": "Besondere Wünsche zur Bestellung",
+    "gesamtsumme": "z. B. 24,50"
+  },
+  "BestellpositionenDialog.tsx": {
+    "bestellung": "Welche Bestellung?",
+    "artikel": "Welcher Artikel?",
+    "menge": "z. B. 2",
+    "einzelpreis": "z. B. 3,50",
+    "zeilensumme": "z. B. 7,00"
+  }
+}

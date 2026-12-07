@@ -1,0 +1,35 @@
+{
+  "pages": {
+    "en": {
+      "Abgeholt": "Picked up",
+      "Alle Artikel sind vorrätig.": "All items are in stock.",
+      "Alles gepackt — {0} holen noch ab.": "All packed — {0} still to be picked up.",
+      "Als abgeholt markieren": "Mark as picked up",
+      "Als gepackt markieren": "Mark as packed",
+      "Ausverkauft": "Sold out",
+      "Bestand diese Woche": "Stock this week",
+      "Bestellformular": "Order form",
+      "Gepackt": "Packed",
+      "Heute · {0}": "Today · {0}",
+      "Insgesamt zu packen": "Total to pack",
+      "Keine Positionen erfasst": "No items recorded",
+      "Keine offenen Bestellungen — gerade ist alles abgeholt.": "No open orders — everything has been picked up.",
+      "Menge": "Quantity",
+      "Neuer Artikel": "New item",
+      "Nichts zu packen. Neue Bestellungen von der Webseite erscheinen hier automatisch.": "Nothing to pack. New orders from the website will appear here automatically.",
+      "Nächster Abholtag mit Bestellung: {0}.": "Next pickup day with an order: {0}.",
+      "Ohne Abholtag": "No pickup day",
+      "Ohne Tag": "No day",
+      "Packliste je Abholtag": "Packing list by pickup day",
+      "Teile den Link oder QR-Code auf deiner Webseite.": "Share the link or QR code on your website.",
+      "Wartet auf Abholung": "Awaiting pickup",
+      "Zu packen": "To pack",
+      "bar bei Abholung": "cash on pickup",
+      "noch": "left",
+      "{0} warten auf ihre Bestellung — {1} noch zu packen.": "{0} waiting for their order — {1} still to pack.",
+      "Öffnen": "Open",
+      "— Abholtag ist schon vorbei, aber noch nicht gepackt.": "— Pickup day has passed, but not yet packed."
+    }
+  },
+  "v": 1
+}

@@ -1,0 +1,7 @@
+Wir haben einen kleinen Hofladen (Eier, Kartoffeln, Gemüse je nach Saison, Honig, im Herbst Äpfel und Most). Viele Kunden wollen vorher bestellen und am Freitag oder Samstag nur noch abholen.
+
+Ich pflege die Artikel: Name, Einheit (Stück, kg, Glas, 10er-Packung), Preis pro Einheit, Foto, Kategorie und wie viel diese Woche noch da ist. Wenn nichts mehr da ist, soll der Artikel als ausverkauft angezeigt werden, nicht verschwinden.
+
+Auf unserer Webseite soll ein Bestellformular sein: Der Kunde sieht alle Artikel mit Foto und Preis, gibt bei mehreren Artikeln eine Menge ein, sieht sofort die Summe, wählt den Abholtag (nur Freitag oder Samstag, keine Feiertage) und gibt Name, Telefon und optional eine Bemerkung an. Es soll nicht möglich sein, mehr zu bestellen als da ist. Alles soll als eine Bestellung bei uns ankommen, mit allen Positionen.
+
+Intern will ich am Donnerstagabend eine Packliste je Abholtag sehen und die Bestellung auf „gepackt“ und „abgeholt“ setzen. Bezahlt wird bar bei Abholung.
