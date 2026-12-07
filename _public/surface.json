@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "hofladen-bestellen",
+      "component": "designed/HofladenBestellen",
+      "title": "Vorbestellung im Hofladen",
+      "endpoints": [
+        {
+          "entity": "artikel",
+          "op": "list",
+          "fields": [
+            "artikel_name",
+            "kategorie",
+            "einheit",
+            "preis",
+            "foto",
+            "verfuegbare_menge",
+            "beschreibung"
+          ]
+        },
+        {
+          "entity": "bestellungen",
+          "op": "create",
+          "fields": [
+            "kunde_vorname",
+            "kunde_nachname",
+            "telefon",
+            "abholtag",
+            "bemerkung"
+          ],
+          "preset_fields": {
+            "status": "neu"
+          },
+          "main": true,
+          "typed": [
+            "kunde_vorname",
+            "telefon",
+            "abholtag",
+            "bemerkung"
+          ]
+        },
+        {
+          "entity": "bestellpositionen",
+          "op": "create",
+          "fields": [
+            "bestellung",
+            "artikel",
+            "menge"
+          ],
+          "typed": [
+            "menge"
+          ]
+        }
+      ]
+    }
+  ]
+}
